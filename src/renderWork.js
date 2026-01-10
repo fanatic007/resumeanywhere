@@ -92,6 +92,31 @@ function computeDuration(start, end) {
   }
 }
 
+function renderSummary(resume) {
+  const p = document.getElementById('summary-content');
+  if (!p) return;
+  p.innerHTML = '';
+  p.appendChild(parseInline(resume.summary || ''));
+}
+
+function renderSkills(resume) {
+  const ul = document.getElementById('skills-list');
+  if (!ul) return;
+  ul.innerHTML = '';
+  (resume.skills || []).forEach((s, idx) => {
+    const li = document.createElement('li');
+    const label = document.createElement('label');
+    label.setAttribute('for', `skill-${idx}`);
+    label.textContent = s.name;
+    const meter = document.createElement('meter');
+    meter.id = `skill-${idx}`;
+    meter.min = 0; meter.max = 10; meter.value = s.value || 0;
+    li.appendChild(label);
+    li.appendChild(meter);
+    ul.appendChild(li);
+  });
+}
+
 function renderWorkWithResume(resume) {
   const dl = document.querySelector('main section:nth-of-type(3) dl');
   if (!dl) return;
@@ -168,6 +193,68 @@ function renderWorkWithResume(resume) {
   }
 }
 
+function renderCertsAndProjects(resume) {
+  const container = document.getElementById('certs-projects');
+  if (!container) return;
+  container.innerHTML = '';
+  const certs = document.createElement('div');
+  const proj = document.createElement('div');
+  certs.innerHTML = '<h4>Certifications</h4>';
+  const cul = document.createElement('ul');
+  (resume.certifications || []).forEach(c => { const li = document.createElement('li'); li.textContent = c; cul.appendChild(li); });
+  certs.appendChild(cul);
+
+  proj.innerHTML = '<h4>Open Projects</h4>';
+  const pul = document.createElement('ul');
+  (resume.projects || []).forEach(pj => { const li = document.createElement('li'); const a = document.createElement('a'); a.href = pj.link; a.target = '_blank'; a.textContent = pj.name + ': ' + pj.desc; li.appendChild(a); pul.appendChild(li); });
+  proj.appendChild(pul);
+
+  container.appendChild(certs);
+  container.appendChild(proj);
+}
+
+function renderEducation(resume) {
+  const container = document.getElementById('education');
+  if (!container) return;
+  container.innerHTML = '';
+  (resume.education || []).forEach(ed => {
+    const h4 = document.createElement('h4');
+    h4.textContent = ed.degree;
+    const sub = document.createElement('sub');
+    const small = document.createElement('small');
+    small.textContent = `${formatDate(ed.start)} - ${formatDate(ed.end)}`;
+    sub.appendChild(small);
+    h4.appendChild(sub);
+    const em = document.createElement('em');
+    em.textContent = ed.inst;
+    container.appendChild(h4);
+    container.appendChild(em);
+    const div = document.createElement('div');
+    div.className = 'd-flex';
+    const left = document.createElement('div');
+    const right = document.createElement('div');
+    const ul1 = document.createElement('ul');
+    const ul2 = document.createElement('ul');
+    (ed.details || []).forEach((d, i) => {
+      if (i % 2 === 0) ul1.appendChild(document.createElement('li')).textContent = d;
+      else ul2.appendChild(document.createElement('li')).textContent = d;
+    });
+    left.appendChild(ul1);
+    right.appendChild(ul2);
+    div.appendChild(left);
+    div.appendChild(right);
+    container.appendChild(div);
+  });
+}
+
+function renderAll(resume) {
+  renderSummary(resume);
+  renderSkills(resume);
+  renderWorkWithResume(resume);
+  renderCertsAndProjects(resume);
+  renderEducation(resume);
+}
+
 async function fetchResume() {
   const res = await fetch('/src/data/resume.json', { cache: 'no-store' });
   if (!res.ok) throw new Error('resume fetch failed');
@@ -182,12 +269,12 @@ if (typeof window !== 'undefined') {
       // load bundled JSON
       // eslint-disable-next-line global-require
       let resume = require('./data/resume.json');
-      renderWorkWithResume(resume);
+      renderAll(resume);
       // accept updates to the JSON module
       module.hot.accept('./data/resume.json', () => {
         // eslint-disable-next-line global-require
         resume = require('./data/resume.json');
-        renderWorkWithResume(resume);
+        renderAll(resume);
         console.debug('HMR: resume.json updated and re-rendered');
       });
     } else {
@@ -199,7 +286,7 @@ if (typeof window !== 'undefined') {
           const serialized = JSON.stringify(resume);
           if (serialized !== last) {
             last = serialized;
-            renderWorkWithResume(resume);
+            renderAll(resume);
             console.debug('resume rendered (poll)');
           }
         } catch (e) {
@@ -215,7 +302,7 @@ if (typeof window !== 'undefined') {
     }
   } catch (e) {
     // safest fallback: fetch once
-    fetchResume().then(renderWorkWithResume).catch(() => {/* noop */});
+    fetchResume().then(renderAll).catch(() => {/* noop */});
   }
 }
 
