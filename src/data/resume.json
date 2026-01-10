@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "name": "Sarang Tayde",
+    "title": "Senior Frontend Developer",
+    "location": "Pune, India",
+    "contact": {
+      "phone": "+91 96650 63631",
+      "email": "sarang.tayde@gmail.com"
+    },
+    "links": {
+      "github": "https://github.com/fanatic007",
+      "linkedin": "https://www.linkedin.com/in/sarang-ganesh-tayde/",
+      "homepage": "https://fanatic007.github.io"
+    }
+  },
+  "summary": "==Senior frontend== Developer with ==eight== years in software. Skilled in the stack (==React==, ==Angular==, and ==NextJS==, ==UI Design==) both with REST & GQL ends. Led module delivery and currently single-handedly handling API contracts & task assignment.",
+  "skills": [
+    { "name": "React | Redux", "value": 8 },
+    { "name": "JavaScript | TypeScript", "value": 8 },
+    { "name": "HTML | CSS", "value": 9 },
+    { "name": "Next JS | Node JS", "value": 7 },
+    { "name": "Angular", "value": 7 },
+    { "name": "RxJS", "value": 6 },
+    { "name": "UI Design | Web A11y", "value": 7 },
+    { "name": "GraphQL | ReactQuery", "value": 6 }
+  ],
+  "workExperience": [
+    {
+      "id": "momentive-2024",
+      "company": "Momentive Softwares",
+      "url": "https://www.momentivesoftwares.com/",
+      "start": "2024-09",
+      "end": "present",
+      "role": "Lead Frontend Engineer",
+      "bullets": [
+        "Actively participate in Agile ceremonies, mentoring peers, and driving **UI/UX development** for major features as a self-managed frontend developer.",
+        "Led **UI development** for *Events* (JSP/jQuery), pioneering **Clover Go** integration across web and **iOS** layers; adaptations required **Java Selenium** and **Swift**.",
+        "Provided critical **UI leadership** for *DonorCRM* (Angular 17), including complex donation form templating, and for *Fundraise* (Vue.js), driving key **UX decisions**."
+      ]
+    },
+    {
+      "id": "idigicloud-2023",
+      "company": "iDigiCloud Technologies Pvt. Ltd. Pune",
+      "url": "https://idigicloudtech.com",
+      "start": "2023-05",
+      "end": "2024-09",
+      "role": "Engineering Lead - UI",
+      "bullets": [
+        "Led development and delivery of four modules of a core banking product workbench; responsible for code quality, **API contract (GQL)**, UI design, and implemented user-session/access control using KeyCloakJS and **react-query**. Enhanced forms using **react-hook-form** and Chakra-UI.",
+        "Initiated a customer-facing app in **NextJS 14** (folder structure, shared components, server actions, Gluestack). Mentored juniors on component design, optimization, debugging, and code quality (**TypeScript**, **SonarQube**). Handled PRs, task assignment, and API/requirements coordination."
+      ]
+    },
+    {
+      "id": "globant-2021",
+      "company": "Globant India Pvt. Ltd., Pune - (EY)",
+      "url": "https://www.linkedin.com/company/globant/",
+      "start": "2021-04",
+      "end": "2023-05",
+      "role": "Web UI Developer",
+      "bullets": [
+        "Enhanced/fixed Razor Pages MVC project with jQuery & Bootstrap; extensive CSS debugging. Led four-sprint mobile compatibility work and navigational improvements (Safari focus), coordinated branding.",
+        "Initiated migration to **React**; built reusable components, skeleton with react-router-v6 and **MUI** (TypeScript). Added i18n with i18next for two languages."
+      ]
+    },
+    {
+      "id": "barclays-2017",
+      "company": "Barclays Global Service Centre, Pune",
+      "url": "https://www.linkedin.com/company/barclays-bank/",
+      "start": "2017-08",
+      "end": "2021-04",
+      "role": "Frontend Web Developer",
+      "bullets": [
+        "Dev lead for two webapps in **Angular 6/8** (Forms, Router, SCSS); integrated TesseractJS to reduce PDF reading time by ~30%.",
+        "Built a **NodeJS-Express** mock server, saving ~40% local testing time; supported MySQL DB setup."
+      ]
+    },
+    {
+      "id": "symantec-2017",
+      "company": "Symantec Corporation, Pune",
+      "url": "https://www.linkedin.com/company/symantec/",
+      "start": "2017-01",
+      "end": "2017-06",
+      "role": "Intern",
+      "bullets": [
+        "Unit tested legacy JAVA codebase (Mockito, EasyMock, PowerMock), increasing coverage from 11% to 52%."
+      ]
+    },
+    {
+      "id": "rismetric-2015",
+      "company": "Rismetric LLP, Mumbai",
+      "url": "https://www.linkedin.com/company/risemetric/",
+      "start": "2015-06",
+      "end": "2015-07",
+      "role": "Intern",
+      "bullets": [
+        "Learned **SEO** basics, improved a blog ranking from page 5 to page 1 and drove sales via email campaigns; picked up Git from a mobile app codebase."
+      ]
+    }
+  ],
+  "certifications": [
+    "React-Complete Guide (Router, Redux, NextJS)",
+    "App Design Course- UX, UI and Design Thinking",
+    "Creating Accessible Websites"
+  ],
+  "projects": [
+    { "name": "mongodb-prisma-isr", "desc": "Blogs App NextJS 13, PRISMA-NoSQL", "link": "https://github.com/fanatic007/realworld_mongodb-prisma-isr" },
+    { "name": "checktree", "desc": "Tree of checkboxes", "link": "https://www.npmjs.com/package/checktree" },
+    { "name": "resumeanywhere", "desc": "This resume created in HTML5", "link": "https://github.com/fanatic007/resumeanywhere" }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Technology",
+      "inst": "Walchand College of Engineering, Sangli",
+      "start": "2013-07",
+      "end": "2017-05",
+      "details": ["Majored in Computer Science and Engineering", "Lead development of Java Android App Notapp for college notices", "TCS Code Vita-2016: AIR 171"]
+    }
+  ]
+}

@@ -4,15 +4,22 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 module.exports = {
   entry: './index.js',
   mode: 'development',
-  watch: true, 
   devServer: {
+    hot: true,
     liveReload: true,
-    static: {
-      directory: path.join(__dirname, 'dist'),
-    },
+    static: [
+      {
+        directory: path.join(__dirname, 'dist'),
+      },
+      {
+        directory: path.join(__dirname, 'src'),
+        publicPath: '/src',
+        watch: true
+      }
+    ],
     compress: true,
     port: 1234,
-    watchFiles: ['./']
+    watchFiles: ['src/data/**/*', 'index.html']
   }, 
   plugins: [
     new HtmlWebpackPlugin({
