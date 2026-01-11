@@ -80,6 +80,11 @@ function downloadBlob(filename, content, type='text/plain'){
   a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
 }
 
+function filenameBase(resume){
+  const name = (resume && resume.meta && resume.meta.name) ? resume.meta.name : 'resume';
+  return name.replace(/\s+/g,'_').replace(/[^a-zA-Z0-9_\-\.]/g,'');
+}
+
 function installExportButtons(resume){
   const holder = document.getElementById('export-buttons');
   if (!holder) return;
@@ -94,12 +99,12 @@ function installExportButtons(resume){
   const txtBtn = document.createElement('button');
   txtBtn.className = 'export-btn';
   txtBtn.textContent = 'Download TXT';
-  txtBtn.addEventListener('click', () => downloadBlob('resume.txt', buildTxt(resume), 'text/plain'));
+  txtBtn.addEventListener('click', () => downloadBlob(filenameBase(resume)+"_resume.txt", buildTxt(resume), 'text/plain'));
 
   const csvBtn = document.createElement('button');
   csvBtn.className = 'export-btn';
   csvBtn.textContent = 'Download CSV';
-  csvBtn.addEventListener('click', () => downloadBlob('work_experience.csv', buildCsv(resume), 'text/csv'));
+  csvBtn.addEventListener('click', () => downloadBlob(filenameBase(resume)+"_work_experience.csv", buildCsv(resume), 'text/csv'));
 
   const pdfBtn = document.createElement('button');
   pdfBtn.className = 'export-btn';

@@ -152,7 +152,7 @@ function renderWorkToDom(document, resume) {
         metaUI.appendChild(badge);
       }
       badge.textContent = `Rendered: ${now}`;
-      dl.setAttribute('data-resume-rendered-at', new Date().toISOString());
+      // do not add data attributes to the printable DOM; keep badge only in meta UI
     }
   } catch (e) {
     // ignore in non-browser env
