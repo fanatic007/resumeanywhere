@@ -242,18 +242,22 @@ ul.skills li {
   border-radius: 0.4rem;
   box-shadow: 0 2px 6px rgba(0,0,0,0.08);
 }
-#export-buttons button {
+#export-buttons .export-controls{
+  display:flex;
+  flex-direction: column;
+  gap:0.25rem;
+  margin-left:0.4rem;
+}
+#export-buttons .export-btn{
   background: orange;
   color: white;
   border: 0;
-  padding: 0.35rem 0.6rem;
+  padding: 0.25rem 0.45rem;
   border-radius: 0.25rem;
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   cursor: pointer;
 }
-#export-buttons button:hover{ filter: brightness(0.95); }
-
-/* Dev render badge style (small, unobtrusive) */
+#export-buttons .export-btn:hover{ filter: brightness(0.95); }
 #dev-resume-render-status {
   font-size: 0.75em;
   color: #666;
@@ -261,16 +265,6 @@ ul.skills li {
 }
 
 @media print {
-  .pagebreak { page-break-before: always; } /* page-break-after works, as well */
-
-  .github-page-link {
-    cursor: pointer;
-    pointer-events: default;
-    text-decoration: underline;
-    text-decoration-thickness: 0.1em;
-  }
-
-  /* hide floating UI and dev debug badge in printed output */
   #export-buttons, #dev-resume-render-status { display: none !important; }
 }
 
@@ -283,5 +277,5 @@ ul.skills li {
 
 @media only screen and (max-width: 480px) {
   #export-buttons { top: auto; bottom: 0.6rem; right: 0.6rem; }
-  #export-buttons button { padding: 0.3rem 0.45rem; font-size: 0.8rem; }
+  #export-buttons .export-btn { padding: 0.3rem 0.45rem; font-size: 0.8rem; }
 }

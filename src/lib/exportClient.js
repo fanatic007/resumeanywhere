@@ -83,22 +83,33 @@ function downloadBlob(filename, content, type='text/plain'){
 function installExportButtons(resume){
   const holder = document.getElementById('export-buttons');
   if (!holder) return;
-  holder.innerHTML = '';
+  // preserve other nodes (like the render badge). create or reuse an inner controls container
+  let controls = holder.querySelector('.export-controls');
+  if (!controls) {
+    controls = document.createElement('div');
+    controls.className = 'export-controls';
+    holder.appendChild(controls);
+  }
+  controls.innerHTML = '';
   const txtBtn = document.createElement('button');
+  txtBtn.className = 'export-btn';
   txtBtn.textContent = 'Download TXT';
   txtBtn.addEventListener('click', () => downloadBlob('resume.txt', buildTxt(resume), 'text/plain'));
 
   const csvBtn = document.createElement('button');
+  csvBtn.className = 'export-btn';
   csvBtn.textContent = 'Download CSV';
   csvBtn.addEventListener('click', () => downloadBlob('work_experience.csv', buildCsv(resume), 'text/csv'));
 
   const pdfBtn = document.createElement('button');
-  pdfBtn.textContent = 'Print / PDF';
+  pdfBtn.className = 'export-btn';
+  pdfBtn.textContent = 'Download PDF';
   pdfBtn.addEventListener('click', () => window.print());
 
-  holder.appendChild(txtBtn);
-  holder.appendChild(csvBtn);
-  holder.appendChild(pdfBtn);
+  // arrange vertically
+  controls.appendChild(txtBtn);
+  controls.appendChild(csvBtn);
+  controls.appendChild(pdfBtn);
 }
 
 module.exports = { installExportButtons, buildTxt, buildCsv };

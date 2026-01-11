@@ -137,26 +137,22 @@ function renderWorkToDom(document, resume) {
     dl.appendChild(dd);
   });
 
-  // dev badge for visibility when running in browser
+  // dev badge for visibility when running in browser — place into meta UI (#export-buttons) so it won't be printed
   try {
-    // prefer placing the render badge into the floating meta UI (#export-buttons) so it won't be printed
     const metaUI = (typeof document !== 'undefined' && document.getElementById('export-buttons')) || document.querySelector('main section:nth-of-type(3) summary');
     if (metaUI) {
-      const isDev = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.port === '1234');
-      if (isDev) {
-        let badge = document.getElementById('dev-resume-render-status');
-        const now = new Date().toLocaleTimeString();
-        if (!badge) {
-          badge = document.createElement('span');
-          badge.id = 'dev-resume-render-status';
-          badge.style.marginLeft = '8px';
-          badge.style.fontSize = '0.8em';
-          badge.style.color = '#666';
-          metaUI.appendChild(badge);
-        }
-        badge.textContent = `Rendered: ${now}`;
-        dl.setAttribute('data-resume-rendered-at', new Date().toISOString());
+      let badge = document.getElementById('dev-resume-render-status');
+      const now = new Date().toLocaleTimeString();
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.id = 'dev-resume-render-status';
+        badge.style.marginLeft = '8px';
+        badge.style.fontSize = '0.8em';
+        badge.style.color = '#666';
+        metaUI.appendChild(badge);
       }
+      badge.textContent = `Rendered: ${now}`;
+      dl.setAttribute('data-resume-rendered-at', new Date().toISOString());
     }
   } catch (e) {
     // ignore in non-browser env
