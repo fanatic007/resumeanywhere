@@ -1,159 +1,193 @@
 // Use shared utils
 const utils = require('../../lib/utils');
 
-function renderWorkToDom(document, resume) {
-  const dl = document.querySelector('main section:nth-of-type(3) dl') || document.getElementById('work-dl');
-  if (!dl) return;
+function cloneTemplate(document, templateId) {
+  const script = document.getElementById(templateId);
+  if (!script) return null;
+  return script.textContent;
+}
+
+function interpolate(template, data) {
+  return template.replace(/\{\{([^}]+)\}\}/g, (match, path) => {
+    const keys = path.split(/[\.\[\]]+/).filter(k => k);
+    let value = data;
+    for (const key of keys) {
+      if (value && typeof value === 'object') {
+        value = value[key];
+      } else {
+        value = undefined;
+        break;
+      }
+    }
+    return value || '';
+  });
+}
+
+function renderWorkToDom(container, resume) {
+  const dl = container.ownerDocument.createElement('dl');
+  dl.id = 'work-dl';
+  container.appendChild(dl);
   dl.innerHTML = '';
 
   (resume.workExperience || []).forEach(entry => {
-    const dt = document.createElement('dt');
-    const h4 = document.createElement('h4');
-
-    const a = document.createElement('a');
-    a.href = entry.url || '#';
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.textContent = entry.company;
-    h4.appendChild(a);
-
-    const sub = document.createElement('sub');
-    const small = document.createElement('small');
-    const time = document.createElement('time');
-    time.textContent = `${utils.formatDate(entry.start)} - ${entry.end === 'present' ? 'Present' : utils.formatDate(entry.end)}`;
-    small.appendChild(time);
-    sub.appendChild(small);
-    h4.appendChild(document.createTextNode(' '));
-    h4.appendChild(sub);
-    dt.appendChild(h4);
-
-    const dd = document.createElement('dd');
-    const role = document.createElement('em');
-    role.textContent = entry.role;
-    dd.appendChild(role);
-    dd.appendChild(document.createTextNode(' '));
-    const dur = document.createElement('sub');
-    dur.innerHTML = `<small>(${utils.computeDuration(entry.start, entry.end)})</small>`;
-    dd.appendChild(dur);
-
-    const ul = document.createElement('ul');
-    (entry.bullets || []).forEach(b => {
-      const li = document.createElement('li');
-      li.appendChild(utils.parseInline(document, b));
-      ul.appendChild(li);
-    });
-    dd.appendChild(ul);
-
-    dl.appendChild(dt);
-    dl.appendChild(dd);
-  });
-
-  try {
-    const metaUI = (typeof document !== 'undefined' && document.getElementById('export-buttons')) || document.querySelector('main section:nth-of-type(3) summary');
-    if (metaUI) {
-      let badge = document.getElementById('dev-resume-render-status');
-      const now = new Date().toLocaleTimeString();
-      if (!badge) {
-        badge = document.createElement('span');
-        badge.id = 'dev-resume-render-status';
-        badge.style.marginLeft = '8px';
-        badge.style.fontSize = '0.8em';
-        badge.style.color = '#666';
-        metaUI.appendChild(badge);
-      }
-      badge.textContent = `Rendered: ${now}`;
-      // do not add data attributes to the printable DOM; keep badge only in meta UI
+    const tpl = cloneTemplate(container.ownerDocument, 'tpl-work-entry');
+    if (tpl) {
+      const dates = `${utils.formatDate(entry.start)} - ${entry.end === 'present' ? 'Present' : utils.formatDate(entry.end)}`;
+      const duration = utils.computeDuration(entry.start, entry.end);
+      const bulletsHtml = (entry.bullets || []).map(b => `<li>${utils.parseInline(container.ownerDocument, b)}</li>`).join('');
+      const html = interpolate(tpl, { url: entry.url || '#', company: entry.company, dates, role: entry.role, duration, bulletsHtml });
+      const tempDiv = container.ownerDocument.createElement('div');
+      tempDiv.innerHTML = html;
+      Array.from(tempDiv.childNodes).forEach(node => dl.appendChild(node));
     }
-  } catch (e) {
-    // ignore in non-browser env
-  }
+  });
 }
 
 function renderSummaryToDom(document, resume) {
   const p = document.getElementById('summary-content');
   if (!p) return;
   p.innerHTML = '';
-  p.appendChild(utils.parseInline(document, resume.summary || ''));
+  p.innerHTML = utils.parseInline(document, resume.summary || '');
 }
 
-function renderSkillsToDom(document, resume) {
-  const ul = document.getElementById('skills-list');
-  if (!ul) return;
+function renderSkillsToDom(container, resume) {
+  const ul = container.ownerDocument.createElement('ul');
+  ul.className = 'skills';
+  container.appendChild(ul);
   ul.innerHTML = '';
   (resume.skills || []).forEach((s, idx) => {
-    const li = document.createElement('li');
-    const label = document.createElement('label');
-    label.setAttribute('for', `skill-${idx}`);
-    label.textContent = s.name;
-    const meter = document.createElement('meter');
-    meter.id = `skill-${idx}`;
-    meter.min = 0; meter.max = 10; meter.value = s.value || 0;
-    li.appendChild(label);
-    li.appendChild(meter);
-    ul.appendChild(li);
+    const tpl = cloneTemplate(container.ownerDocument, 'tpl-skill-item');
+    if (tpl) {
+      const html = interpolate(tpl, { id: `skill-${idx}`, name: s.name, value: s.value || 0 });
+      const li = container.ownerDocument.createElement('div');
+      li.innerHTML = html;
+      ul.appendChild(li.firstElementChild);
+    }
   });
 }
 
-function renderCertsProjectsToDom(document, resume) {
-  const container = document.getElementById('certs-projects');
-  if (!container) return;
-  container.innerHTML = '';
-  const certs = document.createElement('div');
-  const proj = document.createElement('div');
+function renderCertsProjectsToDom(container, resume) {
+  const div = container.ownerDocument.createElement('div');
+  div.id = 'certs-projects';
+  container.appendChild(div);
+  div.innerHTML = '';
+  const certs = container.ownerDocument.createElement('div');
+  const proj = container.ownerDocument.createElement('div');
   certs.innerHTML = '<h4>Certifications</h4>';
-  const cul = document.createElement('ul');
-  (resume.certifications || []).forEach(c => { const li = document.createElement('li'); li.textContent = c; cul.appendChild(li); });
+  const cul = container.ownerDocument.createElement('ul');
+  (resume.certifications || []).forEach(c => {
+    const tpl = cloneTemplate(container.ownerDocument, 'tpl-cert-item');
+    if (tpl) {
+      const html = interpolate(tpl, { text: c });
+      const li = container.ownerDocument.createElement('div');
+      li.innerHTML = html;
+      cul.appendChild(li.firstElementChild);
+    }
+  });
   certs.appendChild(cul);
 
   proj.innerHTML = '<h4>Open Projects</h4>';
-  const pul = document.createElement('ul');
-  (resume.projects || []).forEach(pj => { const li = document.createElement('li'); const a = document.createElement('a'); a.href = pj.link; a.target = '_blank'; a.textContent = pj.name + ': ' + pj.desc; li.appendChild(a); pul.appendChild(li); });
+  const pul = container.ownerDocument.createElement('ul');
+  (resume.projects || []).forEach(pj => {
+    const tpl = cloneTemplate(container.ownerDocument, 'tpl-project-item');
+    if (tpl) {
+      const html = interpolate(tpl, pj);
+      const li = container.ownerDocument.createElement('div');
+      li.innerHTML = html;
+      pul.appendChild(li.firstElementChild);
+    }
+  });
   proj.appendChild(pul);
 
-  container.appendChild(certs);
-  container.appendChild(proj);
+  div.appendChild(certs);
+  div.appendChild(proj);
 }
 
-function renderEducationToDom(document, resume) {
-  const container = document.getElementById('education');
-  if (!container) return;
-  container.innerHTML = '';
+function renderEducationToDom(container, resume) {
+  const ul = container.ownerDocument.createElement('ul');
+  ul.id = 'education';
+  container.appendChild(ul);
+  ul.innerHTML = '';
   (resume.education || []).forEach(ed => {
-    const h4 = document.createElement('h4');
-    h4.textContent = ed.degree;
-    const sub = document.createElement('sub');
-    const small = document.createElement('small');
-    small.textContent = `${utils.formatDate(ed.start)} - ${utils.formatDate(ed.end)}`;
-    sub.appendChild(small);
-    h4.appendChild(sub);
-    const em = document.createElement('em');
-    em.textContent = ed.inst;
-    container.appendChild(h4);
-    container.appendChild(em);
-    const div = document.createElement('div');
-    div.className = 'd-flex';
-    const left = document.createElement('div');
-    const right = document.createElement('div');
-    const ul1 = document.createElement('ul');
-    const ul2 = document.createElement('ul');
-    (ed.details || []).forEach((d, i) => {
-      if (i % 2 === 0) ul1.appendChild(document.createElement('li')).textContent = d;
-      else ul2.appendChild(document.createElement('li')).textContent = d;
-    });
-    left.appendChild(ul1);
-    right.appendChild(ul2);
-    div.appendChild(left);
-    div.appendChild(right);
-    container.appendChild(div);
+    const tpl = cloneTemplate(container.ownerDocument, 'tpl-education-item');
+    if (tpl) {
+      const dates = `${utils.formatDate(ed.start)} - ${utils.formatDate(ed.end)}`;
+      const html = interpolate(tpl, { degree: ed.degree, dates, inst: ed.inst, details: ed.details });
+      const tempDiv = container.ownerDocument.createElement('div');
+      tempDiv.innerHTML = html;
+      Array.from(tempDiv.childNodes).forEach(node => ul.appendChild(node));
+    }
   });
 }
 
+function renderParagraph(container, content) {
+  container.innerHTML = '';
+  const p = container.ownerDocument.createElement('p');
+  p.innerHTML = utils.parseInline(container.ownerDocument, content || '');
+  container.appendChild(p);
+}
+
+function renderList(container, items) {
+  container.innerHTML = '';
+  const ul = container.ownerDocument.createElement('ul');
+  (items || []).forEach(item => {
+    const li = container.ownerDocument.createElement('li');
+    li.innerHTML = utils.parseInline(container.ownerDocument, item);
+    ul.appendChild(li);
+  });
+  container.appendChild(ul);
+}
+
+function renderHeaderToDom(document, resume) {
+  const body = document.body;
+  const tpl = cloneTemplate(document, 'tpl-header');
+  if (tpl) {
+    const html = interpolate(tpl, resume);
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    const header = div.firstElementChild;
+    body.insertBefore(header, body.firstChild);
+  }
+}
+
 function renderAllToDom(document, resume) {
-  renderSummaryToDom(document, resume);
-  renderSkillsToDom(document, resume);
-  renderWorkToDom(document, resume);
-  renderCertsProjectsToDom(document, resume);
-  renderEducationToDom(document, resume);
+  renderHeaderToDom(document, resume);
+  const main = document.querySelector('main');
+  if (!main) return;
+  main.innerHTML = '';
+  (resume.sections || []).forEach(section => {
+    const tpl = cloneTemplate(document, 'tpl-section');
+    if (tpl) {
+      const html = interpolate(tpl, section);
+      const div = document.createElement('div');
+      div.innerHTML = html;
+      const sectionEl = div.firstElementChild;
+      const contentDiv = sectionEl.querySelector(`#${section.id}`);
+      if (contentDiv) {
+        switch (section.type) {
+          case 'paragraph':
+            renderParagraph(contentDiv, resume[section.content]);
+            break;
+          case 'list':
+            renderList(contentDiv, resume[section.content]);
+            break;
+          case 'skills':
+            renderSkillsToDom(contentDiv, resume);
+            break;
+          case 'work':
+            renderWorkToDom(contentDiv, resume);
+            break;
+          case 'certsProjects':
+            renderCertsProjectsToDom(contentDiv, resume);
+            break;
+          case 'education':
+            renderEducationToDom(contentDiv, resume);
+            break;
+        }
+      }
+      main.appendChild(sectionEl);
+    }
+  });
 }
 
 module.exports = {

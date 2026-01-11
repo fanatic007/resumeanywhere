@@ -1,68 +1,22 @@
 // Shared small utilities used by modules
 
 function parseInline(document, text) {
-  const frag = document.createDocumentFragment();
-  if (!text) return frag;
-  let i = 0;
-  const patterns = [
-    { type: 'link', re: /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/y },
-    { type: 'code', re: /`([^`]+)`/y },
-    { type: 'mark', re: /==([^=]+)==/y },
-    { type: 'strong', re: /\*\*([^*]+)\*\*/y },
-    { type: 'em', re: /\*([^*]+)\*/y }
-  ];
+  if (!text) return '';
+  const escape = s => String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
 
-  while (i < text.length) {
-    let matched = false;
-    for (const p of patterns) {
-      p.re.lastIndex = i;
-      const m = p.re.exec(text);
-      if (m && m.index === i) {
-        const content = m[1];
-        let node;
-        switch (p.type) {
-          case 'link':
-            node = document.createElement('a');
-            node.href = m[2];
-            node.target = '_blank';
-            node.rel = 'noopener';
-            node.textContent = content;
-            break;
-          case 'code':
-            node = document.createElement('code');
-            node.textContent = content;
-            break;
-          case 'mark':
-            node = document.createElement('mark');
-            node.textContent = content;
-            break;
-          case 'strong':
-            node = document.createElement('strong');
-            node.textContent = content;
-            break;
-          case 'em':
-            node = document.createElement('em');
-            node.textContent = content;
-            break;
-        }
-        frag.appendChild(node);
-        i = p.re.lastIndex;
-        matched = true;
-        break;
-      }
-    }
-    if (!matched) {
-      const nextSpecial = text.slice(i).search(/(\[|`|==|\*\*)/);
-      if (nextSpecial === -1) {
-        frag.appendChild(document.createTextNode(text.slice(i)));
-        break;
-      } else {
-        frag.appendChild(document.createTextNode(text.slice(i, i + nextSpecial)));
-        i += nextSpecial;
-      }
-    }
-  }
-  return frag;
+  // Order matters: links -> code -> mark -> strong -> bold
+  let out = String(text);
+  out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (m, t, url) => {
+    return `<a href="${escape(url)}" target="_blank" rel="noopener">${escape(t)}</a>`;
+  });
+  out = out.replace(/`([^`]+)`/g, (m, c) => `<code>${escape(c)}</code>`);
+  out = out.replace(/==([^=]+)==/g, (m, c) => `<mark>${escape(c)}</mark>`);
+  out = out.replace(/\*\*([^*]+)\*\*/g, (m, c) => `<strong>${escape(c)}</strong>`);
+  out = out.replace(/\*([^*]+)\*/g, (m, c) => `<b>${escape(c)}</b>`);
+  return out;
 }
 
 function formatDate(d) {

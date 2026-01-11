@@ -95,6 +95,25 @@ function installExportButtons(resume, holderId='export-buttons'){
   const csvBtn = document.createElement('button'); csvBtn.className = 'export-btn'; csvBtn.textContent = 'Download CSV'; csvBtn.addEventListener('click', () => downloadBlob(filenameBase(resume)+"_work_experience.csv", buildCsv(resume), 'text/csv'));
   const pdfBtn = document.createElement('button'); pdfBtn.className = 'export-btn'; pdfBtn.textContent = 'Download PDF'; pdfBtn.addEventListener('click', () => window.print());
   controls.appendChild(txtBtn); controls.appendChild(csvBtn); controls.appendChild(pdfBtn);
+  // also install print handlers for consistent print layout
+  installPrintHandlers();
 }
 
-module.exports = { buildTxt, buildCsv, installExportButtons };
+function installPrintHandlers(){
+  // Move print behavior out of index.html into JS: open all details and set font sizes around print
+  function onbeforeprint() {
+    document.querySelectorAll('details').forEach(d => d.setAttribute('open', true));
+    document.body.style.fontSize = '10pt';
+  }
+  function onafterprint() {
+    document.body.style.fontSize = '14px';
+  }
+  try{
+    window.removeEventListener('beforeprint', onbeforeprint);
+    window.removeEventListener('afterprint', onafterprint);
+  }catch(e){}
+  window.addEventListener('beforeprint', onbeforeprint);
+  window.addEventListener('afterprint', onafterprint);
+}
+
+module.exports = { buildTxt, buildCsv, installExportButtons, installPrintHandlers };

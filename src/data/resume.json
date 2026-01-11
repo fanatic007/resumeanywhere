@@ -11,7 +11,13 @@
       "github": "https://github.com/fanatic007",
       "linkedin": "https://www.linkedin.com/in/sarang-ganesh-tayde/",
       "homepage": "https://fanatic007.github.io"
-    }
+    },
+    "headerLinks": [
+      { "href": "tel:+91 96650 63631", "icon": "images/phone.svg" , "text": "+91 96650 63631" },
+      { "href": "mailto:sarang.tayde@gmail.com", "icon": "images/email.svg", "text": "sarang.tayde@gmail.com" },
+      { "href": "https://github.com/fanatic007", "icon": "images/github.svg" , "text": "github.com/fanatic007"},
+      { "href": "https://www.linkedin.com/in/sarang-ganesh-tayde/", "icon": "images/linkedin.svg", "text": "linkedin.com/in/sarang-ganesh-tayde/" }
+    ]
   },
   "summary": "==Senior frontend== Developer with ==eight== years in software. Skilled in the stack (==React==, ==Angular==, and ==NextJS==, ==UI Design==) both with REST & GQL ends. Led module delivery and currently single-handedly handling API contracts & task assignment.",
   "skills": [
@@ -115,5 +121,12 @@
       "end": "2017-05",
       "details": ["Majored in Computer Science and Engineering", "Lead development of Java Android App Notapp for college notices", "TCS Code Vita-2016: AIR 171"]
     }
+  ],
+  "sections": [
+    {"id": "summary", "title": "Summary", "type": "paragraph", "content": "summary"},
+    {"id": "skills", "title": "Skills", "type": "skills", "content": "skills"},
+    {"id": "workExperience", "title": "Work Experience", "type": "work", "content": "workExperience"},
+    {"id": "certifications", "title": "Certifications and Mini-Projects", "type": "certsProjects", "content": ["certifications", "projects"]},
+    {"id": "education", "title": "Education", "type": "education", "content": "education"}
   ]
 }
