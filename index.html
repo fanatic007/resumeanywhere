@@ -30,9 +30,24 @@
             <li><a href="https://github.com/fanatic007" target="_blank"><img src="images/github.svg">github.com/fanatic007</a></li>
             <li><a href="https://www.linkedin.com/in/sarang-ganesh-tayde/" target="_blank"><img src="images/linkedin.svg">linkedin.com/in/sarang-ganesh-tayde</a></li>
         </ul>
-      </address>        
+      </address>
+      <div id="export-buttons" class="d-flex" style="gap:0.4em;align-items:center;">
+        <!-- buttons populated by client export module -->
+      </div>
     </header>
+
     <main>
+      <!-- Templates for repeated blocks -->
+      <script type="text/template" id="tpl-work-entry">
+        <dt>
+          <h4><a class="company-link" href="#" target="_blank" rel="noopener">COMPANY</a> <sub><small>DATES</small></sub></h4>
+        </dt>
+        <dd>
+          <em class="role">ROLE</em> <sub><small>(DURATION)</small></sub>
+          <ul class="bullets"></ul>
+        </dd>
+      </script>
+
       <section>
         <details open>
           <summary>      

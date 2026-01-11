@@ -4,7 +4,7 @@
   "description": "A simple techie resume template meant to be accessed across media types",
   "main": "index.html",
   "scripts": {
-    "build": "webpack && node scripts/prerender.js dist/index.html",
+    "build": "webpack",
     "start": "webpack serve --open",
     "serve": "webpack serve",
     "watch": "webpack --watch"
