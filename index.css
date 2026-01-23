@@ -16,7 +16,7 @@ body{
 header{
   color: white;
   background-color: orange;
-  padding: 1em 1em 0.4em;
+  padding: 0.5em 0.5em 0.3em;
 }
 
 header img{
@@ -63,15 +63,15 @@ main a:hover{
 }
 
 h1{
-  font-size: 2.8em;
+  font-size: 2.6em;
   margin-block-start: .1em;
   margin-block-end: 0;
 }
 
-h2{
+h2 {
   margin-block-end: .16em;
   margin-block-start: .16em;
-  opacity: 0.7;
+  opacity: 0.6;
 }
 
 h3,h4 {
@@ -114,39 +114,45 @@ dd {
   margin-inline-start: 16px;
 }
 
-meter::-webkit-meter-optimum-value {
-  background:orange;
-  background-size: 100% 100%;
-  height: 1em;
-  border-radius: 0.1em;
-  box-shadow: 0.5px 0.5px 0.8px 0.8px lightgray;
+meter {
+  -webkit-appearance: meter;
+  appearance: meter;
+  width: 7.5em;
+  height: 0.55em;
+  border-radius: 0.2em;
+  margin: 0.08em 0;
+  background: transparent;
 }
 
 meter::-webkit-meter-bar {
-  background:whitesmoke;
-  background-size: 100% 100%;
-  height: 1.2em;
-  border: solid 0.02em lightgray;
+  background: #f7f7f7;
+  height: 0.55em;
+  border: 1px solid #ddd;
   border-radius: 0.2em;
-  box-shadow: 0.5px 0.5px 0.5px 0.5px lightgray inset;
+  box-shadow: none;
 }
 
-meter{
-  -webkit-appearance: meter;
-  appearance: meter;
-  background:whitesmoke;
+meter::-webkit-meter-optimum-value {
+  background: linear-gradient(90deg, #ff9800, #ffb74d);
+  background-size: 100% 100%;
+  height: 100%;
   border-radius: 0.2em;
-  width: 8em;
-  margin: 2px 0;
+  box-shadow: none;
 }
 
 meter::after {
-  content : attr(value) ' / 10' ;
-  top:-1.4em;
-  left:0.4em;
-  position:relative;
-  color: white;
-  font-size: 0.8em;
+  content: none;
+}
+
+meter.meter-strength {
+  height: 0.35em;
+}
+meter.meter-strength::-webkit-meter-bar {
+  height: 0.35em;
+  border: 1px solid #e6e6e6;
+}
+meter.meter-strength::-webkit-meter-optimum-value {
+  background: #bdbdbd;
 }
 
 summary * {  
@@ -195,21 +201,53 @@ hr {
   margin: 1px 0px;
 }
 
+.skills-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.2em;
+  padding-inline-start: 1em;
+  padding-inline-end: 0.2em;
+}
+
+.skills-card h4 {
+  margin-block-start: 0.1em;
+  margin-block-end: 0.25em;
+  font-weight: 500;
+  font-size: 0.8em;
+  padding-bottom: 0.1em;
+}
+
 ul.skills {
-  max-height: 24em;
+  max-height: none;
   display: flex;
-  flex-flow: row wrap;
-  justify-content: space-between;
-  gap: 0.1em 0.5em;
-  font-weight: bold;
-  padding-right: 0.4em;
+  flex-direction: column;
+  gap: 0.2em;
+  font-weight: normal;
+  padding-inline-start: 0;
+  padding-inline-end: 0.2em;
+  padding-block-end: 0;
+  margin-block-end: 0;
+  list-style: none;
 }
 
 ul.skills li {
-  flex: 1 1 22em;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  display: block;
+  padding: 0.01em 0.4em;
+  border-left: 3px solid orange;
+  background: linear-gradient(90deg, rgba(255,152,0,0.08) 0%, rgba(255,255,255,0) 100%);
+  font-weight: normal;
+  font-size: 0.94em;
+  line-height: 1.4;
+}
+
+ul.skills li strong {
+  font-weight: 600;
+}
+
+ul.skills li small {
+  font-size: 0.85em;
+  opacity: 0.8;
+  font-weight: normal;
 }
 
 .d-flex {

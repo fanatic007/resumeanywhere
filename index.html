@@ -39,10 +39,18 @@
       </script>
 
       <script type="text/template" id="tpl-skill-item">
-        <li>
+        <li class="{{liClass}}">
           <label for="{{id}}">{{name}}</label>
-          <meter id="{{id}}" min="0" max="10" value="{{value}}"></meter>
+          <meter id="{{id}}" class="{{meterClass}}" min="0" max="10" value="{{value}}"></meter>
         </li>
+      </script>
+
+      <script type="text/template" id="tpl-strength-item">
+        <li>{{name}}</li>
+      </script>
+
+      <script type="text/template" id="tpl-tech-skill-item">
+        <li><small>{{label}}:</small> <strong>{{value}}</strong></li>
       </script>
 
       <script type="text/template" id="tpl-cert-item">

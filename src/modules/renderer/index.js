@@ -51,19 +51,85 @@ function renderSummaryToDom(document, resume) {
 }
 
 function renderSkillsToDom(container, resume) {
-  const ul = container.ownerDocument.createElement('ul');
-  ul.className = 'skills';
-  container.appendChild(ul);
-  ul.innerHTML = '';
-  (resume.skills || []).forEach((s, idx) => {
-    const tpl = cloneTemplate(container.ownerDocument, 'tpl-skill-item');
-    if (tpl) {
-      const html = interpolate(tpl, { id: `skill-${idx}`, name: s.name, value: s.value || 0 });
-      const li = container.ownerDocument.createElement('div');
-      li.innerHTML = html;
-      ul.appendChild(li.firstElementChild);
-    }
-  });
+  container.innerHTML = '';
+  const skills = resume.skills;
+
+  // Backward compatibility: if skills is an array, render legacy layout
+  if (Array.isArray(skills)) {
+    const ul = container.ownerDocument.createElement('ul');
+    ul.className = 'skills';
+    container.appendChild(ul);
+    ul.innerHTML = '';
+    (skills || []).forEach((s, idx) => {
+      const tpl = cloneTemplate(container.ownerDocument, 'tpl-strength-item');
+      if (tpl) {
+        const name = typeof s === 'string' ? s : s.name;
+        const html = interpolate(tpl, { name });
+        const li = container.ownerDocument.createElement('div');
+        li.innerHTML = html;
+        ul.appendChild(li.firstElementChild);
+      }
+    });
+    return;
+  }
+
+  const technical = (skills && skills.technical) || [];
+  const strengths = (skills && skills.strengths) || [];
+
+  const grid = container.ownerDocument.createElement('div');
+  grid.className = 'skills-grid';
+  container.appendChild(grid);
+
+  // Render Technical Stack with label:value pairs
+  if (technical.length) {
+    const card = container.ownerDocument.createElement('div');
+    card.className = 'skills-card';
+    const heading = container.ownerDocument.createElement('h4');
+    heading.textContent = 'Technical Stack';
+    card.appendChild(heading);
+
+    const ul = container.ownerDocument.createElement('ul');
+    ul.className = 'skills';
+    (technical || []).forEach((item, idx) => {
+      if (typeof item === 'object' && item.label && item.value) {
+        const tpl = cloneTemplate(container.ownerDocument, 'tpl-tech-skill-item');
+        if (tpl) {
+          const html = interpolate(tpl, { label: item.label, value: item.value });
+          const li = container.ownerDocument.createElement('div');
+          li.innerHTML = html;
+          ul.appendChild(li.firstElementChild);
+        }
+      } else {
+        // Fallback for string format
+        const name = typeof item === 'string' ? item : item.name;
+        const li = container.ownerDocument.createElement('li');
+        li.innerHTML = utils.parseInline(container.ownerDocument, name);
+        ul.appendChild(li);
+      }
+    });
+    card.appendChild(ul);
+    grid.appendChild(card);
+  }
+
+  // Render Core Strengths as plain strings
+  if (strengths.length) {
+    const card = container.ownerDocument.createElement('div');
+    card.className = 'skills-card';
+    const heading = container.ownerDocument.createElement('h4');
+    heading.textContent = 'Core Strengths & Practices';
+    card.appendChild(heading);
+
+    const ul = container.ownerDocument.createElement('ul');
+    ul.className = 'skills';
+    (strengths || []).forEach((item, idx) => {
+      const name = typeof item === 'string' ? item : item.name;
+      const li = container.ownerDocument.createElement('li');
+      li.textContent = name;
+      ul.appendChild(li);
+    });
+    card.appendChild(ul);
+    grid.appendChild(card);
+  }
 }
 
 function renderCertsProjectsToDom(container, resume) {

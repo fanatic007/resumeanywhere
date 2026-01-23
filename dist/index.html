@@ -1,0 +1,40 @@
+<!doctype html><html lang="us"><head><title>Resume | Sarang</title><link rel="icon" href="/images/document.svg" sizes="any" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1"><script defer="defer" src="bundle.js"></script></head><body><script type="text/template" id="tpl-header"><header class="d-flex">
+          <a href="{{meta.links.homepage}}" class="github-page-link">
+            <h1 id="title">{{meta.name}}</h1>
+          </a>
+          <address class="d-flex">
+            <ul>
+              <li><a href="{{meta.headerLinks[0].href}}" target="_blank" rel="noopener"><img src="{{meta.headerLinks[0].icon}}">{{meta.headerLinks[0].text}}</a></li>
+              <li><a href="{{meta.headerLinks[1].href}}" target="_blank" rel="noopener"><img src="{{meta.headerLinks[1].icon}}">{{meta.headerLinks[1].text}}</a></li>
+            </ul>
+            <ul>
+              <li><a href="{{meta.headerLinks[2].href}}" target="_blank" rel="noopener"><img src="{{meta.headerLinks[2].icon}}">{{meta.headerLinks[2].text}}</a></li>
+              <li><a href="{{meta.headerLinks[3].href}}" target="_blank" rel="noopener"><img src="{{meta.headerLinks[3].icon}}">{{meta.headerLinks[3].text}}</a></li>
+            </ul>
+          </address>
+          <div id="export-buttons" class="d-flex" style="gap:0.4em;align-items:center;">
+            <!-- buttons populated by client export module -->
+          </div>
+        </header></script><script type="text/template" id="tpl-work-entry"><dt>
+          <h4><a href="{{url}}" target="_blank" rel="noopener">{{company}}</a> <sub><small>{{dates}}</small></sub></h4>
+        </dt>
+        <dd>
+          <em>{{role}}</em> <sub><small>({{duration}})</small></sub>
+          <ul>{{bulletsHtml}}</ul>
+        </dd></script><script type="text/template" id="tpl-skill-item"><li class="{{liClass}}">
+          <label for="{{id}}">{{name}}</label>
+          <meter id="{{id}}" class="{{meterClass}}" min="0" max="10" value="{{value}}"></meter>
+        </li></script><script type="text/template" id="tpl-strength-item"><li>{{name}}</li></script><script type="text/template" id="tpl-tech-skill-item"><li><small>{{label}}:</small> <strong>{{value}}</strong></li></script><script type="text/template" id="tpl-cert-item"><li>{{text}}</li></script><script type="text/template" id="tpl-project-item"><li><a href="{{link}}" target="_blank">{{name}}: {{desc}}</a></li></script><script type="text/template" id="tpl-education-item"><li><strong>{{degree}}</strong> from {{inst}} <sub><small>{{dates}}</small></sub><br>{{details}}</li></script><script type="text/template" id="tpl-section"><section>
+          <details open>
+            <summary>
+              <h2>{{title}}</h2>
+            </summary>
+            <div id="{{id}}"></div>
+          </details>
+        </section></script><script type="text/template" id="tpl-certs-section"><div>
+          <h4>Certifications</h4>
+          <ul>{{itemsHtml}}</ul>
+        </div></script><script type="text/template" id="tpl-projects-section"><div>
+          <h4>Open Projects</h4>
+          <ul>{{itemsHtml}}</ul>
+        </div></script><main></main></body><footer></footer></html>

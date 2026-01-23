@@ -41,6 +41,35 @@ function buildTxt(resume){
   }
   lines.push('');
   if (resume.summary) { lines.push(stripInline(resume.summary)); lines.push(''); }
+  if (resume.skills) {
+    if (Array.isArray(resume.skills) && resume.skills.length) {
+      lines.push('Skills:');
+      lines.push(resume.skills.map(s=>s.name).join(', '));
+      lines.push('');
+    } else {
+      // New format: label-value pairs for technical, plain strings for strengths
+      const tech = (resume.skills.technical || []).map(s => {
+        if (typeof s === 'object' && s.label && s.value) {
+          return `${s.label}: ${s.value}`;
+        }
+        return typeof s === 'string' ? s : s.name;
+      });
+      const strengths = (resume.skills.strengths || []).map(s => typeof s === 'string' ? s : s.name);
+      
+      if (tech.length || strengths.length) {
+        lines.push('Skills:');
+        if (tech.length) {
+          lines.push('  Technical Stack:');
+          tech.forEach(t => lines.push(`    • ${t}`));
+        }
+        if (strengths.length) {
+          lines.push('  Core Strengths & Practices:');
+          strengths.forEach(s => lines.push(`    • ${s}`));
+        }
+        lines.push('');
+      }
+    }
+  }
   if (resume.workExperience && resume.workExperience.length) {
     lines.push('Work Experience:');
     resume.workExperience.forEach(w => {
@@ -49,7 +78,6 @@ function buildTxt(resume){
       lines.push('');
     });
   }
-  if (resume.skills && resume.skills.length) { lines.push('Skills:'); lines.push(resume.skills.map(s=>s.name).join(', ')); lines.push(''); }
   if (resume.education && resume.education.length) {
     lines.push('Education:');
     resume.education.forEach(e => {
@@ -63,6 +91,32 @@ function buildTxt(resume){
 
 function buildCsv(resume){
   const csvRows = [];
+  
+  // Skills Section
+  if (resume.skills) {
+    csvRows.push('"SKILLS SECTION"');
+    csvRows.push('"category","label","value"');
+    
+    if (Array.isArray(resume.skills)) {
+      resume.skills.forEach(s => {
+        const name = typeof s === 'string' ? s : s.name;
+        csvRows.push(`"skill","","${String(name).replace(/"/g,'""')}"`);      });
+    } else {
+      (resume.skills.technical || []).forEach(s => {
+        if (typeof s === 'object' && s.label && s.value) {
+          csvRows.push(`"technical","${String(s.label).replace(/"/g,'""')}","${String(s.value).replace(/"/g,'""')}"`);        } else {
+          const name = typeof s === 'string' ? s : s.name;
+          csvRows.push(`"technical","","${String(name).replace(/"/g,'""')}"`);        }
+      });
+      (resume.skills.strengths || []).forEach(s => {
+        const name = typeof s === 'string' ? s : s.name;
+        csvRows.push(`"strength","","${String(name).replace(/"/g,'""')}"`);      });
+    }
+    csvRows.push('');
+  }
+  
+  // Work Experience Section
+  csvRows.push('"WORK EXPERIENCE SECTION"');
   const header = ['company','role','start','end','duration','bullets','url'];
   csvRows.push(header.map(h=>`"${h}"`).join(','));
   (resume.workExperience || []).forEach(w => {
