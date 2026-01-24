@@ -163,7 +163,7 @@ hr {
 .skills-grid {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 1.2em;
+  gap: 1.4em;
   padding-inline-start: 1em;
   padding-inline-end: 0.2em;
 }
@@ -180,7 +180,7 @@ ul.skills {
   max-height: none;
   display: flex;
   flex-direction: column;
-  gap: 0.2em;
+  gap: 0.2em 0.4em;
   font-weight: normal;
   padding-inline-start: 0;
   padding-inline-end: 0.2em;
@@ -196,7 +196,7 @@ ul.skills li {
   border-left: 3px solid orange;
   background: linear-gradient(90deg, rgba(255,152,0,0.08) 0%, rgba(255,255,255,0) 100%);
   font-weight: normal;
-  font-size: 0.94em;
+  font-size: 0.84em;
   line-height: 1.4;
   min-height: 1.6em;
 }
@@ -206,7 +206,7 @@ ul.skills li strong {
 }
 
 ul.skills li small {
-  font-size: 0.85em;
+  font-size: 0.8em;
   opacity: 0.8;
   font-weight: normal;
 }
@@ -220,7 +220,7 @@ dl.skills-tech {
 }
 
 dl.skills-tech dt {
-  padding: 0.01em 0.2em;
+  padding: 0.01em 0.4em;
   border-left: 3px solid orange;
   background: linear-gradient(90deg, rgba(255,152,0,0.08) 0%, rgba(255,255,255,0) 100%);
   font-size: 0.85em;
@@ -234,10 +234,10 @@ dl.skills-tech dt {
 }
 
 dl.skills-tech dd {
-  padding: 0.01em 0.1em;
+  padding: 0.01em;
   background: linear-gradient(90deg, rgba(255,152,0,0.08) 0%, rgba(255,255,255,0) 100%);
   font-weight: 600;
-  font-size: 0.94em;
+  font-size: 0.84em;
   margin: 0;
   line-height: 1.4;
   min-height: 1.6em;
