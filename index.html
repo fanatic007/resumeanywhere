@@ -49,8 +49,13 @@
         <li>{{name}}</li>
       </script>
 
-      <script type="text/template" id="tpl-tech-skill-item">
-        <li><small>{{label}}:</small> <strong>{{value}}</strong></li>
+      <script type="text/template" id="tpl-tech-stack">
+        <dl class="skills-tech">{{itemsHtml}}</dl>
+      </script>
+
+      <script type="text/template" id="tpl-tech-item">
+        <dt>{{label}}:</dt>
+        <dd>{{value}}</dd>
       </script>
 
       <script type="text/template" id="tpl-cert-item">

@@ -23,9 +23,9 @@
   "skills": {
     "technical": [
       { "label": "UI Frameworks", "value": "React, NextJS, Angular" },
-      { "label": "Web Core", "value": "JavaScript, TypeScript, (S)CSS, P.O.S.HTML, " },
-      { "label": "State Management & APIs", "value": "Redux, RxJS, ReactQuery, GraphQL, Jquery" },
-      { "label": "Logic & Quality", "value": "Node.js(Express), Java(Jersey), Jest, Selenium, SonarQube" }
+      { "label": "Web Core", "value": "JavaScript, TypeScript, (S)CSS, P.O.S.H., Jquery " },
+      { "label": "State & APIs", "value": "Redux, RxJS, ReactQuery, GraphQL, NodeJS" },
+      { "label": "Logic & Quality", "value": "Jest, Java(Jersey), Selenium, SonarQube" }
     ],
     "strengths": [
       "UI/UX Patters, WCAG, OWASP",

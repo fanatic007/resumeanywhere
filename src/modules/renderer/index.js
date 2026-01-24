@@ -59,15 +59,14 @@ function renderSkillsToDom(container, resume) {
     const ul = container.ownerDocument.createElement('ul');
     ul.className = 'skills';
     container.appendChild(ul);
-    ul.innerHTML = '';
-    (skills || []).forEach((s, idx) => {
+    (skills || []).forEach((s) => {
       const tpl = cloneTemplate(container.ownerDocument, 'tpl-strength-item');
       if (tpl) {
         const name = typeof s === 'string' ? s : s.name;
         const html = interpolate(tpl, { name });
-        const li = container.ownerDocument.createElement('div');
-        li.innerHTML = html;
-        ul.appendChild(li.firstElementChild);
+        const tempDiv = container.ownerDocument.createElement('div');
+        tempDiv.innerHTML = html;
+        ul.appendChild(tempDiv.firstElementChild);
       }
     });
     return;
@@ -80,7 +79,7 @@ function renderSkillsToDom(container, resume) {
   grid.className = 'skills-grid';
   container.appendChild(grid);
 
-  // Render Technical Stack with label:value pairs
+  // Render Technical Stack using templates
   if (technical.length) {
     const card = container.ownerDocument.createElement('div');
     card.className = 'skills-card';
@@ -88,30 +87,25 @@ function renderSkillsToDom(container, resume) {
     heading.textContent = 'Technical Stack';
     card.appendChild(heading);
 
-    const ul = container.ownerDocument.createElement('ul');
-    ul.className = 'skills';
-    (technical || []).forEach((item, idx) => {
+    const itemsHtml = technical.map((item) => {
       if (typeof item === 'object' && item.label && item.value) {
-        const tpl = cloneTemplate(container.ownerDocument, 'tpl-tech-skill-item');
-        if (tpl) {
-          const html = interpolate(tpl, { label: item.label, value: item.value });
-          const li = container.ownerDocument.createElement('div');
-          li.innerHTML = html;
-          ul.appendChild(li.firstElementChild);
-        }
-      } else {
-        // Fallback for string format
-        const name = typeof item === 'string' ? item : item.name;
-        const li = container.ownerDocument.createElement('li');
-        li.innerHTML = utils.parseInline(container.ownerDocument, name);
-        ul.appendChild(li);
+        const tpl = cloneTemplate(container.ownerDocument, 'tpl-tech-item');
+        return tpl ? interpolate(tpl, { label: item.label, value: item.value }) : '';
       }
-    });
-    card.appendChild(ul);
+      return '';
+    }).join('');
+
+    const dlTpl = cloneTemplate(container.ownerDocument, 'tpl-tech-stack');
+    if (dlTpl) {
+      const html = interpolate(dlTpl, { itemsHtml });
+      const tempDiv = container.ownerDocument.createElement('div');
+      tempDiv.innerHTML = html;
+      card.appendChild(tempDiv.firstElementChild);
+    }
     grid.appendChild(card);
   }
 
-  // Render Core Strengths as plain strings
+  // Render Core Strengths using templates
   if (strengths.length) {
     const card = container.ownerDocument.createElement('div');
     card.className = 'skills-card';
@@ -121,11 +115,15 @@ function renderSkillsToDom(container, resume) {
 
     const ul = container.ownerDocument.createElement('ul');
     ul.className = 'skills';
-    (strengths || []).forEach((item, idx) => {
+    strengths.forEach((item) => {
       const name = typeof item === 'string' ? item : item.name;
-      const li = container.ownerDocument.createElement('li');
-      li.textContent = name;
-      ul.appendChild(li);
+      const tpl = cloneTemplate(container.ownerDocument, 'tpl-strength-item');
+      if (tpl) {
+        const html = interpolate(tpl, { name });
+        const tempDiv = container.ownerDocument.createElement('div');
+        tempDiv.innerHTML = html;
+        ul.appendChild(tempDiv.firstElementChild);
+      }
     });
     card.appendChild(ul);
     grid.appendChild(card);
