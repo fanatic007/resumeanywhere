@@ -73,7 +73,7 @@ function renderSkillsToDom(container, resume) {
   }
 
   const technical = (skills && skills.technical) || [];
-  const strengths = (skills && skills.strengths) || [];
+  const practices = (skills && skills.practices) || [];
 
   const grid = container.ownerDocument.createElement('div');
   grid.className = 'skills-grid';
@@ -105,27 +105,29 @@ function renderSkillsToDom(container, resume) {
     grid.appendChild(card);
   }
 
-  // Render Core Strengths using templates
-  if (strengths.length) {
+  // Render Core Strengths & Practices using templates
+  if (practices.length) {
     const card = container.ownerDocument.createElement('div');
     card.className = 'skills-card';
     const heading = container.ownerDocument.createElement('h4');
     heading.textContent = 'Core Strengths & Practices';
     card.appendChild(heading);
 
-    const ul = container.ownerDocument.createElement('ul');
-    ul.className = 'skills';
-    strengths.forEach((item) => {
-      const name = typeof item === 'string' ? item : item.name;
-      const tpl = cloneTemplate(container.ownerDocument, 'tpl-strength-item');
-      if (tpl) {
-        const html = interpolate(tpl, { name });
-        const tempDiv = container.ownerDocument.createElement('div');
-        tempDiv.innerHTML = html;
-        ul.appendChild(tempDiv.firstElementChild);
+    const itemsHtml = practices.map((item) => {
+      if (typeof item === 'object' && item.label && item.value) {
+        const tpl = cloneTemplate(container.ownerDocument, 'tpl-tech-item');
+        return tpl ? interpolate(tpl, { label: item.label, value: item.value }) : '';
       }
-    });
-    card.appendChild(ul);
+      return '';
+    }).join('');
+
+    const dlTpl = cloneTemplate(container.ownerDocument, 'tpl-tech-stack');
+    if (dlTpl) {
+      const html = interpolate(dlTpl, { itemsHtml });
+      const tempDiv = container.ownerDocument.createElement('div');
+      tempDiv.innerHTML = html;
+      card.appendChild(tempDiv.firstElementChild);
+    }
     grid.appendChild(card);
   }
 }

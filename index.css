@@ -161,11 +161,14 @@ hr {
 }
 
 .skills-grid {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1.4em;
+  display: flex;
+  gap: 0.2em;
   padding-inline-start: 1em;
   padding-inline-end: 0.2em;
+}
+
+.skills-card {
+  flex: 1;
 }
 
 .skills-card h4 {
@@ -214,7 +217,7 @@ ul.skills li small {
 dl.skills-tech {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0.2em;
+  gap: 0.2em 0.3em;
   margin: 0;
   padding: 0;
 }

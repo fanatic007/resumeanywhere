@@ -19,20 +19,20 @@
       { "href": "https://www.linkedin.com/in/sarang-ganesh-tayde/", "icon": "images/linkedin.svg", "text": "linkedin.com/in/sarang-ganesh-tayde/" }
     ]
   },
-  "summary": "Senior Frontend Engineer with **8+ years** delivering **high-quality, clean code** in ==**React**==, ==**Next.js**==, ==**Node.js**==, ==**JavaScript**== / ==**TypeScript**==, **REST/GraphQL APIs**. Expertise in migration/modernization of legacy stack with **system design**, and applying **frontend patterns** for maintainable systems. **AI-augmented** workflow with **Copilot** for accelerated development. Well-versed in **Agile** setup (**Jira**), **technical collaboration** with cross-functional teams, and **ownership** of well-tested features.",
+  "summary": "Lead Frontend Engineer with **8+ years** delivering **high-quality, clean code** in ==**React**==, ==**Next.js**==, ==**Node.js**==, ==**JavaScript**== / ==**TypeScript**==, **REST/GraphQL APIs**. Expertise in migration/modernization of legacy stack with **system design**, and applying **frontend patterns** for maintainable systems. **AI-augmented** workflow with **Copilot** for accelerated development. Well-versed in **Agile** setup (**Jira**), **technical collaboration** with cross-functional teams, and **ownership** of well-tested features.",
   "skills": {
-    "technical": [
-      { "label": "UI Frameworks", "value": "React, NextJS, Angular" },
-      { "label": "Web Core", "value": "JavaScript, TypeScript, (S)CSS, P.O.S.H., Jquery " },
-      { "label": "State & APIs", "value": "Redux, RxJS, ReactQuery, GraphQL, NodeJS" },
-      { "label": "Logic & Quality", "value": "Jest, Java(Jersey), Selenium, SonarQube" }
-    ],
-    "strengths": [
-      "UI/UX Patters, WCAG, OWASP",
-      "AI-Augmented Development",
-      "Agile Leadership & Mentoring",
-      "System & FE Design"
-    ]
+      "technical": [
+        { "label": "UI Frameworks", "value": "React, NextJS, Angular" },
+        { "label": "Web Core", "value": "JavaScript, TypeScript, Jquery, (S)CSS, p.o.s.H." },
+        { "label": "State & APIs", "value": "Redux, RxJS, GraphQL, Node, ReactQuery" },
+        { "label": "Logic & Quality", "value": "Jest,Java(Jersey), Selenium, SonarQube" }
+      ],
+      "practices": [
+        { "label": "Webapp Engineering", "value": "UI/UX Patterns, WCAG, OWASP" },
+        { "label": "Agile Leadership", "value": "Mentoring, E2E Feature Ownership" },
+        { "label": "Product Lifecycle", "value": "AI-Augmented Development, CI/CD" },
+        { "label": "Cloud-Aware Systems", "value": "AWS (S3/Lambda/ALB), Actions" }
+      ]
   },
   "workExperience": [
     {
@@ -41,12 +41,13 @@
       "url": "https://www.momentivesoftwares.com/",
       "start": "2024-09",
       "end": "present",
-      "role": "Lead Frontend Engineer",
+      "role": "Senior Frontend Engineer",
       "bullets": [
-        "**Architected and delivered** UI rebranding with **full ownership**: designed **clean, maintainable** style centralization system (semantic CSS variables, theme engine) eliminating hardcoded styles; leveraged **AI tools (Copilot)** for velocity; **collaborated** with product/design teams, **estimated** sprints, wrote **well-tested** code (Selenium).",
+        "For multi-tenant SaaS for fundraising (*Events*) **architected and delivered** UI rebranding with **full ownership** from work breakdown to delivery, **collaborating** with product/design teams; designed **maintainable** style centralization(semantic CSS variables, switchable theme engine) eliminating hardcoded styles; used **Copilot** for velocity; **tested** with Selenium.",
         "**Led security initiative** integrating **Cloudflare Turnstile** across 4 payment forms in **1 week** to combat fraud bots, applying **frontend best practices** and **patterns**; delivered **reliable, high-quality** code with comprehensive test coverage; received **excellence award** for rapid delivery.",
-        "**Proposed and initiated** frontend migration PoC: **Jersey2 JSP → Next.js**, documented **tech debt** (SonarQube), designed **incremental migration** strategy; **coordinated** with dev leads and tech team, contributed **technical analysis** and **estimation**, built business case (Confluence); **approved and started** with minimal infrastructure.",
-        "Led **UI/UX development** for *Events* (JSP/jQuery), *DonorCRM* (**Angular 17**), *Fundraise* (**Vue.js**) in cross-functional **US/India team** (2-week sprints); actively participate in **Agile ceremonies** (grooming, planning, retro, daily standups), run **Jira** board, pioneered **iOS** integration (Swift), **mentored** 3 fullstack devs on frontend best practices."
+        "**Proposed and initiated** frontend migration PoC: **Jersey2 JSP→Next.js**;documented **tech debt** (SonarQube) as well approach with revised architecture diagram;impl. **Strangler Pattern** migration; **coordinated** with senior tech team",
+        "Pioneered **CloverGo(EMV/NFC)** integration for **iOS**; engineered JS-to-Native bridging for real-time hardware events and managed beta API consumption for live-event transactions",
+        "Led **UI/UX development** (JSP/jQuery), *DonorCRM* (**Angular 17**) in cross-functional **US/IND team** (2-week sprints); been active **Agile ceremonies** (grooming, planning, retro, standups), run **Jira** board, **mentored** 3 fullstack devs."        
       ]
     },
     {
@@ -69,7 +70,7 @@
       "end": "2023-05",
       "role": "Web UI Developer",
       "bullets": [
-        "Enhanced/fixed Razor Pages MVC project with jQuery & Bootstrap; extensive CSS debugging. Led four-sprint mobile compatibility work and navigational improvements (Safari focus), coordinated branding.",
+        "Enhanced/fixed Razor Pages MVC project with jQuery & Bootstrap; extensive CSS debugging. Led four-sprint responsiveness and navigational improvements (Safari focus), coordinated white labelling.",
         "Initiated migration to **React**; built skeleton with react-router-v6 and **MUI** (TypeScript),i18next, redux"
       ]
     },
