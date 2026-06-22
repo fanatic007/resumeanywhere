@@ -1,2 +1,3 @@
 /node_modules
-src/data/context_private.txt
+.claude/context.md
+dist/

@@ -3,6 +3,14 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [ main ]
+    paths:
+      - 'src/**'
+      - 'index.html'
+      - 'index.css'
+      - 'index.js'
+      - 'images/**'
+      - 'webpack.config.js'
+      - 'package*.json'
   workflow_dispatch:
 
 jobs:
