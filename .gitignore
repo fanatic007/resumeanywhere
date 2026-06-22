@@ -1,3 +1,4 @@
 /node_modules
-.claude/context.md
 dist/
+.playwright-mcp/
+.claude/settings.local.json

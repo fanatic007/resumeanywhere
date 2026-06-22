@@ -19,7 +19,7 @@
       { "href": "https://www.linkedin.com/in/sarang-ganesh-tayde/", "icon": "images/linkedin.svg", "text": "linkedin.com/in/sarang-ganesh-tayde/" }
     ]
   },
-  "summary": "Lead Frontend Engineer with **8+ years** delivering **high-quality, clean code** in ==**React**==, ==**Next.js**==, ==**Node.js**==, ==**JavaScript**== / ==**TypeScript**==, **REST/GraphQL APIs**. Expertise in migration/modernization of legacy stack with **system design**, and applying **frontend patterns** for maintainable systems. **AI-augmented** workflow with **Copilot** for accelerated development. Well-versed in **Agile** setup (**Jira**), **technical collaboration** with cross-functional teams, and **ownership** of well-tested features.",
+  "summary": "**Senior Frontend Engineer** with **8+ years** delivering scalable apps in **financial services** and **enterprise systems**, including **4+ years hands-on React/TypeScript**. Strong across **JavaScript (ES6+)**, **GraphQL/REST**, **Redux**, design systems, accessibility, and performance — with a **Claude Code**-driven workflow and **Agile/Scrum** technical leadership across distributed teams.",
   "skills": {
       "technical": [
         { "label": "UI Frameworks", "value": "React, NextJS, Angular" },
@@ -30,7 +30,7 @@
       "practices": [
         { "label": "Webapp Engineering", "value": "UI/UX Patterns, WCAG, OWASP" },
         { "label": "Agile Leadership", "value": "Mentoring, E2E Feature Ownership" },
-        { "label": "Product Lifecycle", "value": "AI-Augmented Development, CI/CD" },
+        { "label": "Product Lifecycle", "value": "Claude Code (plan mode, MCP), CI/CD" },
         { "label": "Cloud-Aware Systems", "value": "AWS (S3/Lambda/ALB), Actions" }
       ]
   },
@@ -38,16 +38,16 @@
     {
       "id": "momentive-2024",
       "company": "Momentive Softwares",
-      "url": "https://www.momentivesoftwares.com/",
+      "url": "https://momentivesoftware.com/",
       "start": "2024-09",
       "end": "present",
       "role": "Senior Frontend Engineer",
       "bullets": [
-        "For multi-tenant SaaS for fundraising (*Events*) **architected and delivered** UI rebranding with **full ownership** from work breakdown to delivery, **collaborating** with product/design teams; designed **maintainable** style centralization(semantic CSS variables, switchable theme engine) eliminating hardcoded styles; used **Copilot** for velocity; **tested** with Selenium.",
-        "**Led security initiative** integrating **Cloudflare Turnstile** across 4 payment forms in **1 week** to combat fraud bots, applying **frontend best practices** and **patterns**; delivered **reliable, high-quality** code with comprehensive test coverage; received **excellence award** for rapid delivery.",
-        "**Proposed and initiated** frontend migration PoC: **Jersey2 JSP→Next.js**;documented **tech debt** (SonarQube) as well approach with revised architecture diagram;impl. **Strangler Pattern** migration; **coordinated** with senior tech team",
-        "Pioneered **CloverGo(EMV/NFC)** integration for **iOS**; engineered JS-to-Native bridging for real-time hardware events and managed beta API consumption for live-event transactions",
-        "Led **UI/UX development** (JSP/jQuery), *DonorCRM* (**Angular 17**) in cross-functional **US/IND team** (2-week sprints); been active **Agile ceremonies** (grooming, planning, retro, standups), run **Jira** board, **mentored** 3 fullstack devs."        
+        "**Architected and shipped** a company-wide UI rebranding for a multi-tenant fundraising SaaS (*Events*) — a **semantic CSS-variable theme engine** that eliminated hardcoded styles across JSPs, XSL email templates, and Selenium tests, rolled out feature-flagged with PM/UX and built fast via **Claude Code**.",
+        "**Led a one-week security push** integrating **Cloudflare Turnstile** across 4 payment forms (MasterCard/VISA/AMEX) to stop card-fraud bots and adapting the **Selenium** suite for CAPTCHA — earning a **company excellence award**.",
+        "**Extended payments** to the **CloverGo wireless EMV/NFC** reader on **iOS** — reverse-engineered the beta SDK, built **JS-to-Native bridging** for live card-tap events, and drove tokenized **AUTH/VOID/SALE** to **Card Connect (Fiserv)**.",
+        "**Proposed and initiated** a **Jersey2 JSP → Next.js** migration PoC — **SonarQube** tech-debt analysis, revised architecture, and an incremental **Strangler Fig** rollout approved by senior tech leadership.",
+        "Led **UI/UX** across *Events* (JSP/jQuery), *DonorCRM* (**Angular 17**), and *Fundraise* (Vue.js) as **deputy tech lead** on a US/India **Scrum** team, running Jira ceremonies and **mentoring 3 fullstack developers**."
       ]
     },
     {
@@ -58,8 +58,8 @@
       "end": "2024-09",
       "role": "Engineering Lead - UI",
       "bullets": [
-        "Led development and delivery of four core banking modules; responsible for **GraphQL APIs**, UI design, user-session/access control using KeyCloakJS, **react-query**, **react-hook-form**, and Chakra-UI.",
-        "Initiated customer-facing app in **NextJS 14** (folder structure, shared components, server actions); mentored juniors on component design, **TypeScript**, code quality (**SonarQube**), handled PRs and API coordination."
+        "Led delivery of **four core-banking modules** (React SPA) — **GraphQL** API contracts, **KeycloakJS** auth with custom **RBAC** hooks, and the **Term Deposit** flow via **react-query**, **react-hook-form**, and **Chakra-UI**.",
+        "Bootstrapped a customer-facing **Next.js 14** app (folder structure, shared components, **server actions**) and **mentored juniors** on **TypeScript**, code quality (**SonarQube**), PR reviews, and API coordination."
       ]
     },
     {
@@ -70,8 +70,8 @@
       "end": "2023-05",
       "role": "Web UI Developer",
       "bullets": [
-        "Enhanced/fixed Razor Pages MVC project with jQuery & Bootstrap; extensive CSS debugging. Led four-sprint responsiveness and navigational improvements (Safari focus), coordinated white labelling.",
-        "Initiated migration to **React**; built skeleton with react-router-v6 and **MUI** (TypeScript),i18next, redux"
+        "Enhanced a **Razor Pages MVC** app (**jQuery/Bootstrap**) with deep **CSS** and cross-browser fixes; led a four-sprint **mobile-responsiveness** overhaul (Safari focus, touch) and multi-client **white-labelling**.",
+        "Initiated the **React** migration — skeleton with **react-router v6**, **MUI**, **TypeScript**, **i18next**, and **Redux**."
       ]
     },
     {
@@ -82,7 +82,7 @@
       "end": "2021-04",
       "role": "Frontend Web Developer",
       "bullets": [
-        "Dev lead for two **Angular 6/8** webapps (Forms, Router, SCSS); integrated TesseractJS (reduced PDF reading ~30%), built **NodeJS-Express** mock server (saved ~40% testing time), supported MySQL setup."
+        "Dev lead for two **Angular 6/8** trade-ops apps (**TradeOCR**) — **TesseractJS** OCR (**~30%** less data entry), a **Node/Express** mock server (**~40%** faster testing), **MySQL** setup, and **Blue Prism RPA** integration."
       ]
     },
     {
@@ -93,7 +93,7 @@
       "end": "2017-06",
       "role": "Intern",
       "bullets": [
-        "Unit tested legacy JAVA codebase (Mockito, EasyMock, PowerMock), increasing coverage from 11% to 52%."
+        "Unit-tested a legacy **Java** codebase (Mockito, EasyMock, PowerMock), raising coverage from **11% to 52%**."
       ]
     },
     {
@@ -104,17 +104,17 @@
       "end": "2015-07",
       "role": "Intern",
       "bullets": [
-        "Learned **SEO** basics, improved a blog ranking from page 5 to page 1 and drove sales via email campaigns."
+        "Learned **SEO** fundamentals — lifted a blog from page 5 to page 1 and drove sales via email campaigns."
       ]
     }
   ],
   "certifications": [
     "React-Complete Guide (Router, Redux, NextJS)",
-    "App Design Course- UX, UI and Design Thinking",
+    "AI-Augmented Engineering — Frontend Masters",
     "Creating Accessible Websites"
   ],
   "projects": [
-    { "name": "mongodb-prisma-isr", "desc": "Blogs App NextJS 13, PRISMA-NoSQL", "link": "https://github.com/fanatic007/realworld_mongodb-prisma-isr" },
+    { "name": "mongodb-prisma-isr", "desc": "NextJS 13 blog, Prisma + NoSQL", "link": "https://github.com/fanatic007/realworld_mongodb-prisma-isr" },
     { "name": "checktree", "desc": "Tree of checkboxes", "link": "https://www.npmjs.com/package/checktree" },
     { "name": "resumeanywhere", "desc": "This resume created in HTML5", "link": "https://github.com/fanatic007/resumeanywhere" }
   ],

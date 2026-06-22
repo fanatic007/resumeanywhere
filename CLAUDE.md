@@ -41,7 +41,7 @@ No `npm test`. Webpack watches `src/data/**/*` — saving `resume.json` triggers
 
 Template IDs in `index.html` must match what `renderer/index.js` looks up — do not rename them.
 
-**Planned: browser review-cycle skill** — will use Playwright MCP to start the dev server, open Chrome, screenshot both screen and print-emulation (`@media print`) layouts, and surface any page-overflow or orphan-word issues automatically. Track in `.claude/context.md`.
+**`/verify-print` skill** (`.claude/skills/verify-print.md`) — uses Playwright MCP to screenshot screen and print-emulation layouts, detect overflow, and generate the PDF. Playwright MCP is enabled in `settings.local.json`.
 
 ---
 
@@ -86,6 +86,9 @@ src/data/resume.json
 
 Chrome print settings assumed: no margins, A4/Letter, 100% scale, background graphics off.
 
+**PDF output path:** `/Users/sarangtayde/Desktop/Interview/resume/Resume _ Sarang.pdf`
+Run `/verify-print` to automate Playwright screenshot verification and PDF generation to this path.
+
 ### 1. Page overflow
 All content must fit on one page. If an edit risks overflow, shorten elsewhere first. After any content change, verify with Playwright print-emulation screenshot.
 
@@ -98,6 +101,22 @@ All content must fit on one page. If an edit risks overflow, shorten elsewhere f
 
 ### 3. Full-width principle
 Bullets should use available width efficiently. Let prose run close to full width; don't break artificially short sentences. Prioritize information density over white space within a bullet.
+
+### 3a. Recency-weighted point budget
+Detail decreases with role age — recent roles carry the story, old roles stay brief. Match the deployed reference (https://fanatic007.github.io) structure:
+
+| Role | Bullets |
+|------|---------|
+| Momentive (current) | 5 |
+| iDigiCloud | 2 |
+| Globant | 2 |
+| Barclays | 1 (dense, multi-point) |
+| Symantec / Rismetric (internships) | 1 each |
+
+Barclays and Globant are old; do not expand them. Internships are a single one-line point. When tailoring for a JD, re-weight *within* this budget — don't grow the old roles.
+
+### 3b. Web layout parity (don't change)
+On the web the resume renders as the single A4 page itself, centered: `body { max-width: 21cm; min-width: 7cm; max-height: 29.7cm; margin: 0 auto; }` in `index.css`. The full page must be visible at A4 width on screen — this is the print-to-web parity story. **These width/centering values are intentional and load-bearing; do not change them** when fixing overflow. Fix overflow by editing content in `resume.json`, not the layout.
 
 ### 4. Verify after every content edit
 ```
@@ -128,7 +147,7 @@ This file (gitignored) contains raw work history notes and sample JDs. **Read it
    - Update `meta.title` to match the target role title
    - Update `summary` to open with a JD-aligned value proposition
    - Optionally reorder `sections[]` or reorder `skills` rows by relevance
-5. `npm start` → use Playwright MCP to screenshot `http://localhost:1234` in screen mode **and** print-emulation mode. Verify single page, no overflow, no orphan words.
+5. Run `/verify-print` — starts dev server if needed, takes screen + print screenshots, generates PDF to `/Users/sarangtayde/Desktop/Interview/resume/Resume _ Sarang.pdf`. Confirm: single page, no overflow, no orphan words.
 6. Commit on the feature branch — **do not merge tailored branches to `main`**
 
 **Rules:**
