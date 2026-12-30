@@ -19,7 +19,7 @@
       { "href": "https://www.linkedin.com/in/sarang-ganesh-tayde/", "icon": "images/linkedin.svg", "text": "linkedin.com/in/sarang-ganesh-tayde/" }
     ]
   },
-  "summary": "**Senior Frontend Engineer** with **9+ years** in **banking**, **payments** and **enterprise SaaS**, working across **React**, **Angular**, **TypeScript**, vanilla **JavaScript** and **iOS WebView** integrations. Strong in **GraphQL/REST**, **Redux**, design systems, accessibility and performance — with a **Claude Code**-driven workflow and **Agile/Scrum** technical leadership across distributed teams.",
+  "summary": "**Senior Frontend Engineer** with **9+ years** in **banking**, **payments** and **enterprise SaaS**, including **4+ years with React/TypeScript**, plus **Angular**, vanilla **JS** and **iOS WebView**. Strong in **GraphQL/REST**, **Redux**, design systems, accessibility and performance — with a **Claude Code**-driven workflow and **Agile/Scrum** technical leadership across distributed teams.",
   "skills": {
       "technical": [
         { "label": "UI Frameworks", "value": "React, NextJS, Angular" },
@@ -70,8 +70,8 @@
       "end": "2023-05",
       "role": "Web UI Developer",
       "bullets": [
-        "Led a four-sprint **mobile-first responsiveness** overhaul (navigation, Safari focus, touch) and multi-client **white-labelling**.",
-        "Enhanced a **Razor Pages MVC** app (**jQuery/Bootstrap**) with deep **CSS** debugging and cross-browser fixes."
+        "Enhanced a **Razor Pages MVC** app (**jQuery/Bootstrap**) with deep **CSS** and cross-browser fixes; led a four-sprint **mobile-responsiveness** overhaul (Safari focus, touch) and multi-client **white-labelling**.",
+        "Initiated the **React** migration — skeleton with **react-router v6**, **MUI**, **TypeScript**, **i18next**, and **Redux**."
       ]
     },
     {
