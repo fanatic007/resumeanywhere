@@ -178,7 +178,7 @@ function renderEducationToDom(container, resume) {
     const tpl = cloneTemplate(container.ownerDocument, 'tpl-education-item');
     if (tpl) {
       const dates = `${utils.formatDate(ed.start)} - ${utils.formatDate(ed.end)}`;
-      const html = interpolate(tpl, { degree: ed.degree, dates, inst: ed.inst, details: ed.details });
+      const html = interpolate(tpl, { degree: ed.degree, dates, inst: ed.inst, details: (ed.details || []).join(', ') });
       const tempDiv = container.ownerDocument.createElement('div');
       tempDiv.innerHTML = html;
       Array.from(tempDiv.childNodes).forEach(node => ul.appendChild(node));
