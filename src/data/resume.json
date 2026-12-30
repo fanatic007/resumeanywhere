@@ -19,19 +19,19 @@
       { "href": "https://www.linkedin.com/in/sarang-ganesh-tayde/", "icon": "images/linkedin.svg", "text": "linkedin.com/in/sarang-ganesh-tayde/" }
     ]
   },
-  "summary": "**Senior Frontend Engineer** with **8+ years** delivering scalable apps in **financial services** and **enterprise systems**, including **4+ years hands-on React/TypeScript**. Strong across **JavaScript (ES6+)**, **GraphQL/REST**, **Redux**, design systems, accessibility, and performance — with a **Claude Code**-driven workflow and **Agile/Scrum** technical leadership across distributed teams.",
+  "summary": "**Senior Frontend Engineer** with **9+ years** in **banking**, **payments** and **enterprise SaaS**, working across **React**, **Angular**, **TypeScript**, vanilla **JavaScript** and **iOS WebView** integrations. Strong in **GraphQL/REST**, **Redux**, design systems, accessibility and performance — with a **Claude Code**-driven workflow and **Agile/Scrum** technical leadership across distributed teams.",
   "skills": {
       "technical": [
         { "label": "UI Frameworks", "value": "React, NextJS, Angular" },
-        { "label": "Web Core", "value": "JavaScript, TypeScript, Jquery, (S)CSS, p.o.s.H." },
+        { "label": "Web Core", "value": "JavaScript, TypeScript, (S)CSS, Semantic HTML" },
         { "label": "State & APIs", "value": "Redux, RxJS, GraphQL, Node, ReactQuery" },
-        { "label": "Logic & Quality", "value": "Jest,Java(Jersey), Selenium, SonarQube" }
+        { "label": "Logic & Quality", "value": "Jest, Java (Jersey), Selenium, SonarQube" }
       ],
       "practices": [
         { "label": "Webapp Engineering", "value": "UI/UX Patterns, WCAG, OWASP" },
         { "label": "Agile Leadership", "value": "Mentoring, E2E Feature Ownership" },
-        { "label": "Product Lifecycle", "value": "Claude Code (plan mode, MCP), CI/CD" },
-        { "label": "Cloud-Aware Systems", "value": "AWS (S3/Lambda/ALB), Actions" }
+        { "label": "Product Lifecycle", "value": "Claude Code (AI engineering harness), CI/CD" },
+        { "label": "Build & Delivery", "value": "Webpack, GitHub Actions" }
       ]
   },
   "workExperience": [
@@ -43,11 +43,11 @@
       "end": "present",
       "role": "Senior Frontend Engineer",
       "bullets": [
-        "**Architected and shipped** a company-wide UI rebranding for a multi-tenant fundraising SaaS (*Events*) — a **semantic CSS-variable theme engine** that eliminated hardcoded styles across JSPs, XSL email templates, and Selenium tests, rolled out feature-flagged with PM/UX and built fast via **Claude Code**.",
+        "**Architected and shipped** a company-wide UI rebranding for a multi-tenant fundraising SaaS (*Events*) — a **semantic CSS-variable theme engine** replacing hardcoded styles across JSPs and email templates, rolled out **feature-flagged**.",
         "**Led a one-week security push** integrating **Cloudflare Turnstile** across 4 payment forms (MasterCard/VISA/AMEX) to stop card-fraud bots and adapting the **Selenium** suite for CAPTCHA — earning a **company excellence award**.",
-        "**Extended payments** to the **CloverGo wireless EMV/NFC** reader on **iOS** — reverse-engineered the beta SDK, built **JS-to-Native bridging** for live card-tap events, and drove tokenized **AUTH/VOID/SALE** to **Card Connect (Fiserv)**.",
-        "**Proposed and initiated** a **Jersey2 JSP → Next.js** migration PoC — **SonarQube** tech-debt analysis, revised architecture, and an incremental **Strangler Fig** rollout approved by senior tech leadership.",
-        "Led **UI/UX** across *Events* (JSP/jQuery), *DonorCRM* (**Angular 17**), and *Fundraise* (Vue.js) as **deputy tech lead** on a US/India **Scrum** team, running Jira ceremonies and **mentoring 3 fullstack developers**."
+        "**Extended payments** to the **CloverGo wireless EMV/NFC** reader on **iOS** — analyzed the beta SDK, built **JS-to-Native bridging** for live card-tap events, and drove tokenized **AUTH/VOID/SALE** to **Card Connect (Fiserv)**.",
+        "**Co-built QR-code ticketing** for *Events* with an **AI engineering harness** — codes on 5 surfaces and a print page, plus an admin **scan-to-check-in** flow replacing manual name entry; reviewed the **iOS WebView** camera-permission bridge.",
+        "As **deputy tech lead** (US/India **Scrum**), **mentored 3 fullstack developers** across *Events* (JSP/jQuery), *DonorCRM* (**Angular 17**) and *Fundraise* (Vue.js), and proposed modernising the legacy **Jersey2 JSP** UI — a **Next.js** proof of concept, **SonarQube** tech-debt analysis and a low-risk, page-by-page **Strangler Fig** migration path."
       ]
     },
     {
@@ -70,8 +70,8 @@
       "end": "2023-05",
       "role": "Web UI Developer",
       "bullets": [
-        "Enhanced a **Razor Pages MVC** app (**jQuery/Bootstrap**) with deep **CSS** and cross-browser fixes; led a four-sprint **mobile-responsiveness** overhaul (Safari focus, touch) and multi-client **white-labelling**.",
-        "Initiated the **React** migration — skeleton with **react-router v6**, **MUI**, **TypeScript**, **i18next**, and **Redux**."
+        "Led a four-sprint **mobile-first responsiveness** overhaul (navigation, Safari focus, touch) and multi-client **white-labelling**.",
+        "Enhanced a **Razor Pages MVC** app (**jQuery/Bootstrap**) with deep **CSS** debugging and cross-browser fixes."
       ]
     },
     {
@@ -82,7 +82,7 @@
       "end": "2021-04",
       "role": "Frontend Web Developer",
       "bullets": [
-        "Dev lead for two **Angular 6/8** trade-ops apps (**TradeOCR**) — **TesseractJS** OCR (**~30%** less data entry), a **Node/Express** mock server (**~40%** faster testing), **MySQL** setup, and **Blue Prism RPA** integration."
+        "Led development of two **Angular 6/8** trade-ops apps (**TradeOCR**) — **TesseractJS** OCR (**~30%** less data entry), a **Node/Express** mock server (**~40%** faster testing), **MySQL** setup, and **Blue Prism RPA** integration."
       ]
     },
     {
@@ -104,7 +104,7 @@
       "end": "2015-07",
       "role": "Intern",
       "bullets": [
-        "Learned **SEO** fundamentals — lifted a blog from page 5 to page 1 and drove sales via email campaigns."
+        "Lifted a blog from **page 5 to page 1** of search results through **SEO** and drove sales via email campaigns."
       ]
     }
   ],

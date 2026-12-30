@@ -307,6 +307,8 @@ dl.skills-tech dd {
 }
 
 @media print {
+  /* Keep the orange header and skill gradients even with "Background graphics" off */
+  header, .skills-grid { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   #export-buttons, #dev-resume-render-status { display: none !important; }
 }
 

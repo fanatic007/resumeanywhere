@@ -54,7 +54,7 @@ function buildTxt(resume){
         }
         return typeof s === 'string' ? s : s.name;
       });
-      const strengths = (resume.skills.strengths || []).map(s => typeof s === 'string' ? s : s.name);
+      const strengths = (resume.skills.practices || resume.skills.strengths || []).map(s => typeof s === 'string' ? s : (s.label && s.value ? `${s.label}: ${s.value}` : s.name));
       
       if (tech.length || strengths.length) {
         lines.push('Skills:');
@@ -77,6 +77,16 @@ function buildTxt(resume){
       (w.bullets || []).forEach(b => lines.push(`    • ${stripInline(b)}`));
       lines.push('');
     });
+  }
+  if (resume.certifications && resume.certifications.length) {
+    lines.push('Certifications:');
+    resume.certifications.forEach(c => lines.push(`    • ${stripInline(c)}`));
+    lines.push('');
+  }
+  if (resume.projects && resume.projects.length) {
+    lines.push('Projects:');
+    resume.projects.forEach(p => lines.push(`    • ${p.name}: ${p.desc} (${p.link})`));
+    lines.push('');
   }
   if (resume.education && resume.education.length) {
     lines.push('Education:');
@@ -108,9 +118,11 @@ function buildCsv(resume){
           const name = typeof s === 'string' ? s : s.name;
           csvRows.push(`"technical","","${String(name).replace(/"/g,'""')}"`);        }
       });
-      (resume.skills.strengths || []).forEach(s => {
-        const name = typeof s === 'string' ? s : s.name;
-        csvRows.push(`"strength","","${String(name).replace(/"/g,'""')}"`);      });
+      (resume.skills.practices || resume.skills.strengths || []).forEach(s => {
+        const label = (s && s.label) || '';
+        const value = typeof s === 'string' ? s : (s.value || s.name);
+        csvRows.push(`"practice","${String(label).replace(/"/g,'""')}","${String(value).replace(/"/g,'""')}"`);
+      });
     }
     csvRows.push('');
   }
