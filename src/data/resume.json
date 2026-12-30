@@ -19,19 +19,19 @@
       { "href": "https://www.linkedin.com/in/sarang-ganesh-tayde/", "icon": "images/linkedin.svg", "text": "linkedin.com/in/sarang-ganesh-tayde/" }
     ]
   },
-  "summary": "**Senior Frontend Engineer** with **8+ years** delivering scalable apps in **financial services** and **enterprise systems**, including **4+ years hands-on React/TypeScript**. Strong across **JavaScript (ES6+)**, **GraphQL/REST**, **Redux**, design systems, accessibility, and performance — with a **Claude Code**-driven workflow and **Agile/Scrum** technical leadership across distributed teams.",
+  "summary": "**Senior Frontend Engineer** with **9+ years** delivering scalable apps in **financial services** and **enterprise systems**, including **4+ years hands-on React/TypeScript**. Strong across **JavaScript (ES6+)**, **GraphQL/REST**, **Redux**, design systems, accessibility, and performance — with a **Claude Code**-driven workflow and **Agile/Scrum** technical leadership across distributed teams.",
   "skills": {
       "technical": [
         { "label": "UI Frameworks", "value": "React, NextJS, Angular" },
-        { "label": "Web Core", "value": "JavaScript, TypeScript, Jquery, (S)CSS, p.o.s.H." },
+        { "label": "Web Core", "value": "JavaScript, TypeScript, (S)CSS, Semantic HTML" },
         { "label": "State & APIs", "value": "Redux, RxJS, GraphQL, Node, ReactQuery" },
-        { "label": "Logic & Quality", "value": "Jest,Java(Jersey), Selenium, SonarQube" }
+        { "label": "Logic & Quality", "value": "Jest, Java (Jersey), Selenium, SonarQube" }
       ],
       "practices": [
         { "label": "Webapp Engineering", "value": "UI/UX Patterns, WCAG, OWASP" },
         { "label": "Agile Leadership", "value": "Mentoring, E2E Feature Ownership" },
         { "label": "Product Lifecycle", "value": "Claude Code (plan mode, MCP), CI/CD" },
-        { "label": "Cloud-Aware Systems", "value": "AWS (S3/Lambda/ALB), Actions" }
+        { "label": "Build & Delivery", "value": "Webpack, GitHub Actions" }
       ]
   },
   "workExperience": [
@@ -45,7 +45,7 @@
       "bullets": [
         "**Architected and shipped** a company-wide UI rebranding for a multi-tenant fundraising SaaS (*Events*) — a **semantic CSS-variable theme engine** that eliminated hardcoded styles across JSPs, XSL email templates, and Selenium tests, rolled out feature-flagged with PM/UX and built fast via **Claude Code**.",
         "**Led a one-week security push** integrating **Cloudflare Turnstile** across 4 payment forms (MasterCard/VISA/AMEX) to stop card-fraud bots and adapting the **Selenium** suite for CAPTCHA — earning a **company excellence award**.",
-        "**Extended payments** to the **CloverGo wireless EMV/NFC** reader on **iOS** — reverse-engineered the beta SDK, built **JS-to-Native bridging** for live card-tap events, and drove tokenized **AUTH/VOID/SALE** to **Card Connect (Fiserv)**.",
+        "**Extended payments** to the **CloverGo wireless EMV/NFC** reader on **iOS** — analyzed the beta SDK, built **JS-to-Native bridging** for live card-tap events, and drove tokenized **AUTH/VOID/SALE** to **Card Connect (Fiserv)**.",
         "**Proposed and initiated** a **Jersey2 JSP → Next.js** migration PoC — **SonarQube** tech-debt analysis, revised architecture, and an incremental **Strangler Fig** rollout approved by senior tech leadership.",
         "Led **UI/UX** across *Events* (JSP/jQuery), *DonorCRM* (**Angular 17**), and *Fundraise* (Vue.js) as **deputy tech lead** on a US/India **Scrum** team, running Jira ceremonies and **mentoring 3 fullstack developers**."
       ]
@@ -82,7 +82,7 @@
       "end": "2021-04",
       "role": "Frontend Web Developer",
       "bullets": [
-        "Dev lead for two **Angular 6/8** trade-ops apps (**TradeOCR**) — **TesseractJS** OCR (**~30%** less data entry), a **Node/Express** mock server (**~40%** faster testing), **MySQL** setup, and **Blue Prism RPA** integration."
+        "Led development of two **Angular 6/8** trade-ops apps (**TradeOCR**) — **TesseractJS** OCR (**~30%** less data entry), a **Node/Express** mock server (**~40%** faster testing), **MySQL** setup, and **Blue Prism RPA** integration."
       ]
     },
     {
