@@ -68,7 +68,7 @@ feedback — it does not rely on eyeballing a screenshot.
 
      const buf = await page.pdf({
        path: '/Users/sarangtayde/Desktop/Interview/resume/Resume _ Sarang.pdf',
-       format: 'A4', printBackground: false, margin: { top:'0', bottom:'0', left:'0', right:'0' } });
+       format: 'A4', printBackground: true, margin: { top:'0', bottom:'0', left:'0', right:'0' } });
      m.pdfPageCount = Number((buf.toString('latin1').match(/\/Count\s+(\d+)/) || [])[1]);
      return JSON.stringify(m, null, 2);
    }

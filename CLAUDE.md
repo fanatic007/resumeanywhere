@@ -84,7 +84,7 @@ src/data/resume.json
 
 **These are hard editorial rules. Apply them whenever editing any bullet, summary, or section text.**
 
-Chrome print settings assumed: no margins, A4/Letter, 100% scale, background graphics off.
+Chrome print settings assumed: no margins, A4/Letter, 100% scale. The orange header and skill gradients must stay in the PDF (forced by `print-color-adjust` in `index.css`); generate PDFs with `printBackground: true`.
 
 **PDF output path:** `/Users/sarangtayde/Desktop/Interview/resume/Resume _ Sarang.pdf`
 Run `/verify-print` to automate Playwright screenshot verification and PDF generation to this path.

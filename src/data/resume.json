@@ -30,7 +30,7 @@
       "practices": [
         { "label": "Webapp Engineering", "value": "UI/UX Patterns, WCAG, OWASP" },
         { "label": "Agile Leadership", "value": "Mentoring, E2E Feature Ownership" },
-        { "label": "Product Lifecycle", "value": "Claude Code (plan mode, MCP), CI/CD" },
+        { "label": "Product Lifecycle", "value": "Claude Code (AI engineering harness), CI/CD" },
         { "label": "Build & Delivery", "value": "Webpack, GitHub Actions" }
       ]
   },
@@ -70,8 +70,8 @@
       "end": "2023-05",
       "role": "Web UI Developer",
       "bullets": [
-        "Enhanced a **Razor Pages MVC** app (**jQuery/Bootstrap**) with deep **CSS** and cross-browser fixes; led a four-sprint **mobile-responsiveness** overhaul (Safari focus, touch) and multi-client **white-labelling**.",
-        "Initiated the **React** migration — skeleton with **react-router v6**, **MUI**, **TypeScript**, **i18next**, and **Redux**."
+        "Led a four-sprint **mobile-first responsiveness** overhaul (navigation, Safari focus, touch) and multi-client **white-labelling**.",
+        "Enhanced a **Razor Pages MVC** app (**jQuery/Bootstrap**) with deep **CSS** debugging and cross-browser fixes."
       ]
     },
     {
